@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韭菜模拟器：30天股市生存挑战</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 标题页 -->
+  <div id="title-screen" class="screen active">
+    <button class="hotspot title-start" onclick="showScreen('difficulty-screen')" aria-label="开始游戏"></button>
+    <button class="hotspot title-help" onclick="showPopup('help-popup')" aria-label="玩法说明"></button>
+    <button class="hotspot title-exit" onclick="alert('网页端无法直接关闭窗口，请手动关闭标签页。')" aria-label="退出游戏"></button>
+  </div>
+
+  <!-- 难度选择页 -->
+  <div id="difficulty-screen" class="screen">
+    <button class="hotspot diff-easy" onclick="startNewGame('easy')" aria-label="简单模式"></button>
+    <button class="hotspot diff-normal" onclick="startNewGame('normal')" aria-label="普通模式"></button>
+    <button class="hotspot diff-hard" onclick="startNewGame('hard')" aria-label="困难模式"></button>
+    <button class="hotspot diff-back" onclick="showScreen('title-screen')" aria-label="返回标题"></button>
+  </div>
+
+  <!-- 主游戏页 -->
+  <div id="game-screen" class="screen">
+    <div class="game-canvas">
+      <!-- 顶部信息栏 -->
+      <div class="game-topbar">
+        <div class="top-item day-item">
+          <span class="top-label">第</span>
+          <span id="day-display" class="top-value">1</span>
+          <span class="top-label">天 / 30天</span>
+        </div>
+        <div class="top-item cash-item">
+          <span class="top-label">现金：</span>
+          <span id="cash-display" class="top-value">10000</span>
+        </div>
+        <div class="top-item value-item">
+          <span class="top-label">股票市值：</span>
+          <span id="stock-value-display" class="top-value">0</span>
+        </div>
+        <div class="top-item total-item">
+          <span class="top-label">总资产：</span>
+          <span id="total-asset-display" class="top-value">10000</span>
+        </div>
+        <div class="top-item diff-item">
+          <span id="difficulty-display" class="top-value">普通模式</span>
+        </div>
+      </div>
+
+      <!-- 左侧资产账本 -->
+      <div class="ledger-panel">
+        <div class="ledger-row">
+          <span class="ledger-label">现金</span>
+          <span id="asset-cash" class="ledger-value">10000</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">持仓市值</span>
+          <span id="asset-stock-value" class="ledger-value">0</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">总资产</span>
+          <span id="asset-total" class="ledger-value">10000</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-label">今日盈亏</span>
+          <span id="asset-today-profit" class="ledger-value">0</span>
+        </div>
+      </div>
+
+      <!-- 左侧今日新闻 -->
+      <div class="news-panel">
+        <div id="news-title" class="news-title">市场平静的一天</div>
+        <div id="news-desc" class="news-desc">没有消息就是好消息。</div>
+      </div>
+
+      <!-- 中间股票列表 -->
+      <div class="stock-list-panel">
+        <div id="stock-list" class="stock-list"></div>
+      </div>
+
+      <!-- 右侧选中详情与交易 -->
+      <div class="detail-panel">
+        <div class="detail-stock">
+          <img id="selected-icon" class="detail-icon" src="assets/icons/milktea.png" alt="">
+          <div id="selected-name" class="detail-name">奶茶科技</div>
+          <div id="selected-risk" class="detail-risk">风险：中</div>
+          <div id="selected-desc" class="detail-desc">一杯奶茶，半杯泡沫。</div>
+          <div id="selected-max" class="detail-max">最大可买：0 股</div>
+        </div>
+
+        <div class="detail-qty-row">
+          <span class="qty-label">买入 / 卖出数量</span>
+          <div class="qty-control">
+            <button class="qty-btn qty-minus" onclick="changeTradeQty(-1)" aria-label="减少"></button>
+            <input id="trade-qty" class="qty-input" type="number" value="0" min="0">
+            <span class="qty-unit">股</span>
+            <button class="qty-btn qty-plus" onclick="changeTradeQty(1)" aria-label="增加"></button>
+          </div>
+        </div>
+
+        <div class="detail-main-btns">
+          <button class="img-btn btn-buy" onclick="buyCurrentStock()"><span>买入</span></button>
+          <button class="img-btn btn-sell" onclick="sellCurrentStock()"><span>卖出</span></button>
+        </div>
+
+        <div class="detail-sub-btns">
+          <button class="img-btn btn-sub btn-sub-1" onclick="buyPercentCurrent(0.25)"><span>买入25%</span></button>
+          <button class="img-btn btn-sub btn-sub-2" onclick="buyPercentCurrent(0.5)"><span>买入50%</span></button>
+          <button class="img-btn btn-sub btn-sub-3" onclick="buyMaxCurrent()"><span>最大买入</span></button>
+          <button class="img-btn btn-sub btn-sub-4" onclick="sellAllCurrent()"><span>全部卖出</span></button>
+        </div>
+
+        <div id="trade-tip" class="trade-tip"></div>
+      </div>
+
+      <!-- 底部市场情绪 -->
+      <div class="sentiment-panel">
+        <div class="sentiment-label">
+          <span>市场情绪：</span>
+          <span id="sentiment-text" class="sentiment-state">平稳震荡</span>
+        </div>
+        <div class="sentiment-track">
+          <div id="sentiment-marker" class="sentiment-marker"></div>
+        </div>
+      </div>
+
+      <!-- 右下进入下一天 -->
+      <button class="img-btn next-day-btn" onclick="nextDay()"><span>进入下一天</span></button>
+    </div>
+  </div>
+
+  <!-- 结算页 -->
+  <div id="result-screen" class="screen">
+    <div class="result-content">
+      <div id="result-title" class="result-title">普通散户</div>
+      <div id="result-subtitle" class="result-subtitle">平平无奇，但活下来了</div>
+      <div class="result-row">
+        <span class="result-label">最终资产</span>
+        <span id="result-final-asset" class="result-value">10000</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label">资金倍数</span>
+        <span id="result-multiple" class="result-value">1.00</span>
+      </div>
+      <div id="result-comment" class="result-comment">你活下来了，但账户没有太多故事。</div>
+    </div>
+    <button class="img-btn result-restart" onclick="showScreen('difficulty-screen')" aria-label="再来一局"></button>
+    <button class="img-btn result-home" onclick="showScreen('title-screen')" aria-label="返回标题"></button>
+  </div>
+
+  <!-- 玩法说明弹窗 -->
+  <div id="help-popup" class="popup">
+    <div class="popup-overlay" onclick="hidePopup('help-popup')"></div>
+    <div class="popup-content help-content">
+      <button class="hotspot help-close" onclick="hidePopup('help-popup')" aria-label="我懂了"></button>
+    </div>
+  </div>
+
+  <!-- 每日复盘弹窗 -->
+  <div id="review-popup" class="popup">
+    <div class="popup-overlay" onclick="hidePopup('review-popup')"></div>
+    <div class="popup-content review-content">
+      <div id="review-mood" class="review-mood"></div>
+      <div id="review-list" class="review-list"></div>
+      <button class="hotspot review-continue" onclick="hidePopup('review-popup')" aria-label="继续"></button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

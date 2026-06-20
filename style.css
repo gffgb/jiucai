@@ -1,0 +1,814 @@
+/* 全局重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  background: #1a120e;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Screen 基础 */
+.screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* 素材按钮公共样式 */
+.img-btn {
+  position: absolute;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.08s, filter 0.15s;
+}
+
+.img-btn span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.img-btn:hover {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+.img-btn:active {
+  transform: scale(0.97);
+}
+
+/* 透明热区 */
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.hotspot:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ==================== 标题页 ==================== */
+#title-screen {
+  background-image: url('assets/title-bg.png');
+}
+
+.title-start {
+  left: 32.0%;
+  top: 44.5%;
+  width: 38.0%;
+  height: 10.5%;
+}
+
+.title-help {
+  left: 34.9%;
+  top: 57.5%;
+  width: 29.8%;
+  height: 9.7%;
+}
+
+.title-exit {
+  left: 34.9%;
+  top: 69.8%;
+  width: 29.8%;
+  height: 9.7%;
+}
+
+/* ==================== 难度页 ==================== */
+#difficulty-screen {
+  background-image: url('assets/difficulty-bg.png');
+}
+
+.diff-easy {
+  left: 9.2%;
+  top: 26.6%;
+  width: 26.3%;
+  height: 57.9%;
+}
+
+.diff-normal {
+  left: 36.8%;
+  top: 26.8%;
+  width: 25.7%;
+  height: 57.9%;
+}
+
+.diff-hard {
+  left: 63.9%;
+  top: 26.8%;
+  width: 25.0%;
+  height: 58.1%;
+}
+
+.diff-back {
+  left: 34%;
+  top: 82%;
+  width: 32%;
+  height: 10%;
+}
+
+/* ==================== 主游戏页画布 ==================== */
+#game-screen {
+  background-image: url('assets/game-bg.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.game-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 177.78vh;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.game-canvas > * {
+  pointer-events: auto;
+}
+
+/* ==================== 顶部信息栏 ==================== */
+.game-topbar {
+  position: absolute;
+  left: 7.9%;
+  top: 1.9%;
+  width: 73.4%;
+  height: 6.8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1vh;
+}
+
+.top-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70%;
+  padding: 0 0.5vh;
+}
+
+.day-item { width: 17%; }
+.cash-item { width: 19%; }
+.value-item { width: 21%; }
+.total-item { width: 21%; }
+.diff-item { width: 16%; }
+
+.top-label {
+  font-size: 2vh;
+  font-weight: bold;
+  color: #4a3425;
+}
+
+.top-value {
+  font-size: 2.4vh;
+  font-weight: bold;
+  color: #6b4423;
+  margin: 0 0.3vh;
+}
+
+/* ==================== 左侧资产账本 ==================== */
+.ledger-panel {
+  position: absolute;
+  left: 9.5%;
+  top: 14.2%;
+  width: 18.6%;
+  height: 25.4%;
+  padding: 1.5vh 1vh 1vh 3vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5vh;
+  border-bottom: 1px dashed rgba(107, 68, 35, 0.2);
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+.ledger-label {
+  font-size: 1.8vh;
+  font-weight: bold;
+  color: #4a3425;
+}
+
+.ledger-value {
+  font-size: 1.9vh;
+  font-weight: bold;
+  color: #6b4423;
+  text-align: right;
+}
+
+.ledger-value.up { color: #2e7d32; }
+.ledger-value.down { color: #c62828; }
+
+/* ==================== 左侧今日新闻 ==================== */
+.news-panel {
+  position: absolute;
+  left: 10.0%;
+  top: 47.2%;
+  width: 17.9%;
+  height: 18.2%;
+  padding: 1.5vh 1vh 1vh 3vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-title {
+  font-size: 1.7vh;
+  font-weight: bold;
+  color: #6b4423;
+  margin-bottom: 0.6vh;
+  line-height: 1.4;
+}
+
+.news-desc {
+  font-size: 1.5vh;
+  color: #4a3425;
+  line-height: 1.4;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ==================== 中间股票列表 ==================== */
+.stock-list-panel {
+  position: absolute;
+  left: 30.6%;
+  top: 12.7%;
+  width: 35.6%;
+  height: 57.0%;
+  padding: 0.5vh 0;
+}
+
+.stock-list {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stock-item {
+  width: 96%;
+  height: 17.5%;
+  margin: 0 auto;
+  padding: 0 1vh;
+  display: flex;
+  align-items: center;
+  background: rgba(245, 235, 220, 0.55);
+  border: 2px solid transparent;
+  border-radius: 1vh;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.stock-item:hover {
+  background: rgba(255, 248, 235, 0.8);
+}
+
+.stock-item.selected {
+  background: rgba(255, 248, 235, 0.95);
+  border-color: #c17f3a;
+}
+
+.stock-icon {
+  width: 5vh;
+  height: 5vh;
+  object-fit: contain;
+  margin-right: 1vh;
+}
+
+.stock-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stock-name {
+  font-size: 2vh;
+  font-weight: bold;
+  color: #4a3425;
+}
+
+.stock-meta {
+  font-size: 1.5vh;
+  color: #6b4e3a;
+  margin-top: 0.2vh;
+}
+
+.stock-price-box {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.stock-price {
+  font-size: 2vh;
+  font-weight: bold;
+  color: #6b4423;
+}
+
+.stock-change {
+  display: flex;
+  align-items: center;
+  font-size: 1.6vh;
+  font-weight: bold;
+  margin-top: 0.2vh;
+}
+
+.stock-change.up { color: #2e7d32; }
+.stock-change.down { color: #c62828; }
+
+.arrow {
+  display: inline-block;
+  width: 1.6vh;
+  height: 1.6vh;
+  margin-right: 0.3vh;
+  background-image: url('assets/arrows-updown.png');
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+
+.arrow.up { background-position: 0 0; }
+.arrow.down { background-position: 100% 0; }
+
+/* ==================== 右侧选中详情与交易 ==================== */
+.detail-panel {
+  position: absolute;
+  left: 68.4%;
+  top: 15.3%;
+  width: 20.0%;
+  height: 57.7%;
+  padding: 1vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-stock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 0.6vh;
+  flex: 0 0 auto;
+}
+
+.detail-icon {
+  width: 6vh;
+  height: 6vh;
+  object-fit: contain;
+  margin-bottom: 0.3vh;
+}
+
+.detail-name {
+  font-size: 2vh;
+  font-weight: bold;
+  color: #4a3425;
+}
+
+.detail-risk {
+  font-size: 1.5vh;
+  color: #6b4e3a;
+  margin-top: 0.1vh;
+}
+
+.detail-desc {
+  font-size: 1.3vh;
+  color: #7a5a42;
+  margin-top: 0.2vh;
+  line-height: 1.3;
+  max-height: 3.6vh;
+  overflow: hidden;
+}
+
+.detail-max {
+  font-size: 1.4vh;
+  color: #6b4423;
+  font-weight: bold;
+  margin-top: 0.3vh;
+}
+
+/* 数量控制 */
+.detail-qty-row {
+  margin-bottom: 0.5vh;
+  flex: 0 0 auto;
+}
+
+.qty-label {
+  display: block;
+  font-size: 1.4vh;
+  color: #4a3425;
+  margin-bottom: 0.3vh;
+  text-align: center;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6vh;
+}
+
+.qty-btn {
+  width: 3vh;
+  height: 3vh;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+  background-image: url('assets/btn-plusminus.png');
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  transition: transform 0.08s;
+}
+
+.qty-btn:hover { transform: scale(1.08); }
+.qty-btn:active { transform: scale(0.95); }
+.qty-minus { background-position: 100% 0; }
+.qty-plus { background-position: 0 0; }
+
+.qty-input {
+  width: 6vh;
+  height: 2.6vh;
+  text-align: center;
+  border: 2px solid #8b5a2b;
+  border-radius: 0.5vh;
+  font-size: 1.7vh;
+  color: #4a3425;
+  background: #fff8eb;
+}
+
+.qty-unit {
+  font-size: 1.4vh;
+  color: #4a3425;
+}
+
+/* 买入卖出按钮 */
+.detail-main-btns {
+  display: flex;
+  gap: 0.6vh;
+  margin-bottom: 0.5vh;
+  flex: 0 0 auto;
+}
+
+.btn-buy,
+.btn-sell {
+  position: relative;
+  flex: 1;
+  height: 4vh;
+}
+
+.btn-buy { background-image: url('assets/btn-green.png'); }
+.btn-sell { background-image: url('assets/btn-red.png'); }
+
+.btn-buy span,
+.btn-sell span {
+  font-size: 1.8vh;
+  color: #fff8eb;
+}
+
+/* 次级按钮 */
+.detail-sub-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5vh;
+  margin-bottom: 0.4vh;
+  flex: 0 0 auto;
+}
+
+.btn-sub {
+  position: relative;
+  width: 100%;
+  height: 3vh;
+  background-image: url('assets/btn-wood-4.png');
+  background-size: 200% 200%;
+}
+
+.btn-sub-1 { background-position: 0 0; }
+.btn-sub-2 { background-position: 100% 0; }
+.btn-sub-3 { background-position: 0 100%; }
+.btn-sub-4 { background-position: 100% 100%; }
+
+.btn-sub span {
+  font-size: 1.3vh;
+  color: #4a3425;
+}
+
+/* 交易提示 */
+.trade-tip {
+  min-height: 1.6vh;
+  text-align: center;
+  font-size: 1.3vh;
+  color: #8b4513;
+  font-weight: bold;
+  flex: 0 0 auto;
+}
+
+/* ==================== 底部市场情绪 ==================== */
+.sentiment-panel {
+  position: absolute;
+  left: 1.6%;
+  top: 89.7%;
+  width: 66.3%;
+  height: 7.8%;
+  padding: 0.5vh 1vh;
+  display: flex;
+  align-items: center;
+}
+
+.sentiment-label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  font-size: 1.8vh;
+  font-weight: bold;
+  color: #4a3425;
+  margin-right: 1vh;
+}
+
+.sentiment-state {
+  margin-left: 0.4vh;
+  color: #6b4423;
+}
+
+.sentiment-track {
+  position: relative;
+  flex: 1;
+  height: 1.8vh;
+  background: linear-gradient(90deg, #c62828 0%, #f9a825 35%, #7cb342 55%, #2e7d32 100%);
+  border-radius: 0.9vh;
+  border: 1px solid #5c3d2a;
+}
+
+.sentiment-marker {
+  position: absolute;
+  top: -0.5vh;
+  width: 1.2vh;
+  height: 2.8vh;
+  background: #fff8eb;
+  border: 2px solid #4a3425;
+  border-radius: 0.4vh;
+  transform: translateX(-50%);
+  transition: left 0.3s;
+}
+
+/* ==================== 进入下一天按钮 ==================== */
+.next-day-btn {
+  left: 71.6%;
+  top: 85.9%;
+  width: 26.6%;
+  height: 11.5%;
+  background-image: url('assets/btn-yellow.png');
+}
+
+.next-day-btn span {
+  justify-content: flex-start;
+  padding-left: 15%;
+  font-size: 2.8vh;
+  color: #4a3425;
+}
+
+/* ==================== 结算页 ==================== */
+#result-screen {
+  background-size: cover;
+  background-position: center;
+}
+
+.result-content {
+  position: absolute;
+  left: 28.8%;
+  top: 32.5%;
+  width: 43.7%;
+  height: 47.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2vh;
+  color: #4a3425;
+}
+
+.result-title {
+  font-size: 5vh;
+  font-weight: bold;
+  color: #5c3d2a;
+  text-align: center;
+  margin-bottom: 0.5vh;
+}
+
+.result-subtitle {
+  font-size: 1.8vh;
+  color: #8b5a2b;
+  margin-bottom: 2vh;
+  text-align: center;
+}
+
+.result-row {
+  width: 60%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.2vh;
+  margin: 0.6vh 0;
+}
+
+.result-label {
+  font-weight: bold;
+  color: #5c3d2a;
+}
+
+.result-value {
+  font-weight: bold;
+  color: #8b5a2b;
+}
+
+.result-comment {
+  width: 75%;
+  text-align: center;
+  font-size: 1.7vh;
+  color: #5c3d2a;
+  margin-top: 2vh;
+  line-height: 1.5;
+}
+
+.result-restart {
+  left: 31%;
+  top: 82%;
+  width: 18%;
+  height: 9%;
+  background-image: url('assets/btn-restart.png');
+}
+
+.result-home {
+  left: 51%;
+  top: 82%;
+  width: 18%;
+  height: 9%;
+  background-image: url('assets/btn-back.png');
+}
+
+/* ==================== 弹窗 ==================== */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+  z-index: 100;
+}
+
+.popup.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.popup-content {
+  position: relative;
+  z-index: 101;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.help-content {
+  width: 85vw;
+  height: 85vh;
+  max-width: 1200px;
+  max-height: 750px;
+  background-image: url('assets/help-popup-bg.png');
+}
+
+.help-close {
+  left: 32%;
+  bottom: 5%;
+  width: 36%;
+  height: 11%;
+}
+
+.review-content {
+  width: 75vw;
+  height: 85vh;
+  max-width: 1000px;
+  max-height: 750px;
+  background-image: url('assets/review-popup-bg.png');
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8% 6% 6%;
+}
+
+.review-mood {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+  margin-bottom: 1vh;
+  height: 8vh;
+}
+
+.review-mood img {
+  height: 7vh;
+  width: auto;
+  object-fit: contain;
+}
+
+.review-mood .mood-text {
+  font-size: 2.2vh;
+  font-weight: bold;
+  color: #4a3425;
+}
+
+.review-list {
+  width: 78%;
+  height: 58%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vh;
+}
+
+.review-item {
+  display: flex;
+  align-items: center;
+  background: rgba(245, 235, 220, 0.8);
+  border-radius: 1vh;
+  padding: 1vh;
+}
+
+.review-item img {
+  width: 4.5vh;
+  height: 4.5vh;
+  object-fit: contain;
+  margin-right: 1vh;
+}
+
+.review-text {
+  flex: 1;
+  font-size: 1.6vh;
+  color: #4a3425;
+  line-height: 1.5;
+}
+
+.review-text .up {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.review-text .down {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.review-continue {
+  left: 36%;
+  bottom: 5%;
+  width: 28%;
+  height: 11%;
+}
